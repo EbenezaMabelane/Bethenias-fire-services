@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #050f1e;
+  --color-navy-900: #091a33;
+  --color-navy-800: #11284a;
+  --color-navy-700: #1c3a67;
+  --color-navy-600: #33517d;
+  --color-navy-500: #557096;
+  --color-navy-400: #859ab7;
+  --color-navy-300: #b6c3d5;
+  --color-navy-200: #d9e0ea;
+  --color-navy-100: #edf1f6;
+  --color-navy-50: #f4f6fa;
+
+  --color-brand-orange: #ff5416;
+  --color-brand-orange-hover: #e34207;
+  --color-brand-orange-soft: #fff2ec;
+  --color-brand-red: #d92f24;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-navy-950);
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid lines */
+.bg-arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(9, 26, 51, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 26, 51, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ── Kinetic Spring Pop-Up Keyframes (compositor-only) ── */
+
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1%, -1%, 0);
+  }
+}
+
+@keyframes popUpHero {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes popCardSpring {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.93);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes marqueeLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes drawerIn {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsZoom 8.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-pop-hero {
+  animation: popUpHero 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop-spring {
+  animation: popCardSpring 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: progressFill linear forwards;
+}
+
+.animate-marquee {
+  animation: marqueeLoop 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-pop {
+  animation: modalPopIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.5s ease-in-out infinite;
+}
+
+/* Scroll-triggered reveal states */
+.reveal-base {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.96);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.22, 1.28, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translate3d(-32px, 0, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translate3d(32px, 0, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-pop-hero,
+  .animate-pop-spring,
+  .animate-progress-fill,
+  .animate-marquee,
+  .animate-drawer-in,
+  .animate-modal-pop,
+  .animate-fade-in,
+  .animate-float-gentle {
+    animation: none !important;
+  }
+
+  .reveal-base,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

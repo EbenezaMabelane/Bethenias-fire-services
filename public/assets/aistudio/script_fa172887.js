@@ -1,0 +1,3 @@
+document.querySelector('.hamb')?.addEventListener('click',()=>document.querySelector('.nav').classList.toggle('show'));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav').classList.remove('show')));
+document.getElementById('enquiry')?.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent('Fire safety enquiry - '+d.get('interest'));const body=encodeURIComponent('Name: '+d.get('name')+'\\nEmail: '+d.get('email')+'\\nInterest: '+d.get('interest')+'\\n\\nMessage: '+d.get('message'));document.getElementById('status').textContent='Opening your email application...';location.href='mailto:bethenia.fireservices@gmail.com?subject='+subject+'&body='+body;});

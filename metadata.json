@@ -1,0 +1,6 @@
+{
+  "name": "Bethenia's Projects & Fire Services",
+  "description": "Fire protection equipment, extinguishers, fire hoses, reels, and hydrants supplied by Bethenia's Projects and Fire Services CC in Mabopane.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
